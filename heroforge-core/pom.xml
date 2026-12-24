@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.heroforge</groupId>
+        <artifactId>heroforge</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>heroforge-core</artifactId>
+    <name>HeroForge - Core (modèle métier + DTO de l'API)</name>
+    <description>Code métier d'origine (aucune dépendance) et objets échangés entre client et serveur.</description>
+
+    <build>
+        <plugins>
+            <!-- Mode console autonome : mvn -pl heroforge-core compile exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>com.heroforge.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

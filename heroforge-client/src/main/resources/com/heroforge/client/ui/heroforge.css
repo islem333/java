@@ -1,0 +1,310 @@
+/* =====================================================================
+   HeroForge — thème sombre « forge » pour JavaFX (surcharge de Modena)
+   ===================================================================== */
+
+.root {
+    -hf-fond: #17161d;
+    -hf-panneau: #201e28;
+    -hf-carte: #272430;
+    -hf-bordure: #383444;
+    -hf-texte: #ece6d8;
+    -hf-discret: #9a93a8;
+    -hf-or: #e0a840;
+    -hf-or-clair: #f3c56a;
+    -hf-rouge: #d9534f;
+    -hf-vert: #5cb85c;
+    -hf-bleu: #4f8fd9;
+
+    -fx-base: #2c2936;
+    -fx-background: -hf-fond;
+    -fx-control-inner-background: #1d1b24;
+    -fx-control-inner-background-alt: #22202a;
+    -fx-accent: -hf-or;
+    -fx-focus-color: -hf-or;
+    -fx-faint-focus-color: transparent;
+    -fx-selection-bar: #4a3b1d;
+    -fx-selection-bar-non-focused: #3a3226;
+    -fx-text-background-color: -hf-texte;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", "Ubuntu", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -hf-fond;
+}
+
+.label { -fx-text-fill: -hf-texte; }
+
+/* ----- Barre d'outils ------------------------------------------------- */
+.barre-outils {
+    -fx-padding: 12 18 12 18;
+    -fx-background-color: linear-gradient(to bottom, #262330, #1c1a23);
+    -fx-border-color: transparent transparent -hf-bordure transparent;
+}
+.logo {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -hf-or;
+}
+.logo-sous-titre {
+    -fx-font-size: 11px;
+    -fx-text-fill: -hf-discret;
+}
+
+/* ----- Boutons --------------------------------------------------------- */
+.button {
+    -fx-background-color: #34303f;
+    -fx-text-fill: -hf-texte;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: #403b4d; }
+.button:pressed { -fx-background-color: #2a2733; }
+.button:disabled { -fx-opacity: 0.4; }
+
+.bouton-accent { -fx-background-color: -hf-or; -fx-text-fill: #1a1410; -fx-font-weight: bold; }
+.bouton-accent:hover { -fx-background-color: -hf-or-clair; }
+.bouton-danger { -fx-background-color: #4a2427; -fx-text-fill: #f2b8b5; }
+.bouton-danger:hover { -fx-background-color: #5e2c30; }
+.bouton-feu { -fx-background-color: #5a2e14; -fx-text-fill: #ffc58f; }
+.bouton-feu:hover { -fx-background-color: #6e3818; }
+.bouton-acier { -fx-background-color: #23384f; -fx-text-fill: #b9d6f5; }
+.bouton-acier:hover { -fx-background-color: #2b4562; }
+.bouton-grand { -fx-font-size: 14px; -fx-padding: 9 20 9 20; }
+
+/* ----- Panneau de la liste des héros --------------------------------- */
+.panneau-liste {
+    -fx-padding: 14;
+    -fx-background-color: -hf-panneau;
+    -fx-border-color: transparent -hf-bordure transparent transparent;
+}
+.list-view {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 8 8 8 8;
+    -fx-text-fill: -hf-texte;
+}
+.list-cell:filled:hover { -fx-background-color: #2b2835; -fx-background-radius: 6; }
+.list-cell:filled:selected { -fx-background-color: #3b3020; -fx-background-radius: 6; }
+.cellule-nom { -fx-font-weight: bold; -fx-font-size: 14px; }
+.cellule-detail { -fx-text-fill: -hf-discret; -fx-font-size: 11px; }
+.cellule-puissance {
+    -fx-text-fill: -hf-or;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+/* ----- Avatars & couleurs de classe ---------------------------------- */
+.avatar-cercle { -fx-stroke: rgba(255,255,255,0.18); -fx-stroke-width: 1.5; }
+.avatar-lettre { -fx-text-fill: white; -fx-font-weight: bold; }
+
+.avatar-cercle.classe-guerrier { -fx-fill: linear-gradient(to bottom right, #c0453c, #7a231e); }
+.avatar-cercle.classe-mage     { -fx-fill: linear-gradient(to bottom right, #4f7fe0, #273f86); }
+.avatar-cercle.classe-archer   { -fx-fill: linear-gradient(to bottom right, #4fa35a, #255f2d); }
+.avatar-cercle.classe-assassin { -fx-fill: linear-gradient(to bottom right, #9a5bd0, #4e2a78); }
+
+.badge {
+    -fx-padding: 2 9 2 9;
+    -fx-background-radius: 10;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-color: #3a3645;
+    -fx-text-fill: -hf-texte;
+}
+.badge.classe-guerrier { -fx-background-color: #5a221f; -fx-text-fill: #ffb3ab; }
+.badge.classe-mage     { -fx-background-color: #1f3160; -fx-text-fill: #b3c8ff; }
+.badge.classe-archer   { -fx-background-color: #1e4424; -fx-text-fill: #b4e8bb; }
+.badge.classe-assassin { -fx-background-color: #3d2160; -fx-text-fill: #dcc0ff; }
+.badge-neutre  { -fx-background-color: #34303f; -fx-text-fill: -hf-discret; }
+.badge-degats  { -fx-background-color: #5a2e14; -fx-text-fill: #ffc58f; }
+.badge-defense { -fx-background-color: #23384f; -fx-text-fill: #b9d6f5; }
+
+/* ----- Onglets --------------------------------------------------------- */
+.onglets > .tab-header-area { -fx-padding: 8 12 0 12; }
+.onglets > .tab-header-area > .tab-header-background { -fx-background-color: -hf-fond; }
+.tab {
+    -fx-background-color: transparent;
+    -fx-padding: 6 14 6 14;
+    -fx-background-insets: 0;
+}
+.tab .tab-label { -fx-text-fill: -hf-discret; -fx-font-size: 13px; }
+.tab:selected {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent -hf-or transparent;
+    -fx-border-width: 0 0 2 0;
+}
+.tab:selected .tab-label { -fx-text-fill: -hf-texte; -fx-font-weight: bold; }
+.tab:selected .focus-indicator { -fx-border-color: transparent; }
+.tab-pane > .tab-content-area { -fx-background-color: -hf-fond; }
+
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: -hf-fond; }
+
+.page { -fx-padding: 20; }
+
+/* ----- Cartes et tuiles ----------------------------------------------- */
+.carte {
+    -fx-background-color: -hf-carte;
+    -fx-background-radius: 10;
+    -fx-border-color: -hf-bordure;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+}
+.section-titre {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -hf-or;
+}
+.texte-discret { -fx-text-fill: -hf-discret; -fx-font-size: 12px; }
+
+.tuile {
+    -fx-background-color: -hf-carte;
+    -fx-background-radius: 10;
+    -fx-border-color: -hf-bordure;
+    -fx-border-radius: 10;
+    -fx-padding: 12 16 12 16;
+}
+.tuile-valeur { -fx-font-size: 26px; -fx-font-weight: bold; }
+.tuile-libelle { -fx-font-size: 10px; -fx-text-fill: -hf-discret; -fx-font-weight: bold; }
+.valeur-pv { -fx-text-fill: #7fd88a; }
+.valeur-degats { -fx-text-fill: #ff9b6a; }
+.valeur-defense { -fx-text-fill: #8cc0ff; }
+.valeur-puissance { -fx-text-fill: -hf-or; }
+
+.hero-nom { -fx-font-size: 28px; -fx-font-weight: bold; }
+.hero-sous-titre { -fx-text-fill: -hf-discret; }
+
+/* ----- Barres de statistiques et de vie ------------------------------ */
+.progress-bar > .track {
+    -fx-background-color: #1a1820;
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+}
+.progress-bar > .bar {
+    -fx-background-radius: 5;
+    -fx-background-insets: 0;
+    -fx-padding: 5;
+}
+.barre-force > .bar        { -fx-background-color: #d9634f; }
+.barre-agilite > .bar      { -fx-background-color: #5cb87a; }
+.barre-intelligence > .bar { -fx-background-color: #5f8fe0; }
+.barre-vitalite > .bar     { -fx-background-color: #e0a840; }
+.stat-libelle { -fx-min-width: 90; }
+.stat-valeur { -fx-font-weight: bold; -fx-min-width: 32; -fx-alignment: center-right; }
+
+.barre-pv > .bar { -fx-background-color: linear-gradient(to right, #3f9a4c, #6cd17a); -fx-padding: 8; }
+.barre-pv.pv-moyen > .bar { -fx-background-color: linear-gradient(to right, #b5862a, #e8b84d); }
+.barre-pv.pv-bas > .bar { -fx-background-color: linear-gradient(to right, #9c2f2b, #e05a53); }
+.jauge-nom { -fx-font-weight: bold; -fx-font-size: 15px; }
+
+/* ----- Équipement ----------------------------------------------------- */
+.emplacement {
+    -fx-background-color: #1f1d26;
+    -fx-background-radius: 8;
+    -fx-padding: 12;
+    -fx-min-height: 74;
+}
+.emplacement-vide {
+    -fx-border-color: -hf-bordure;
+    -fx-border-style: segments(6, 4);
+    -fx-border-radius: 8;
+}
+.emplacement-nom { -fx-font-size: 15px; -fx-font-weight: bold; }
+
+.deja-apprise { -fx-opacity: 0.55; }
+
+/* ----- Tableaux ---------------------------------------------------------- */
+.tableau { -fx-hgap: 0; -fx-vgap: 0; }
+.tableau-entete {
+    -fx-font-weight: bold;
+    -fx-text-fill: -hf-or;
+    -fx-padding: 8 10 8 10;
+    -fx-border-color: transparent transparent -hf-bordure transparent;
+}
+.tableau-libelle { -fx-text-fill: -hf-discret; -fx-padding: 6 10 6 10; }
+.tableau-cellule { -fx-padding: 6 10 6 10; }
+.tableau-meilleur {
+    -fx-padding: 6 10 6 10;
+    -fx-text-fill: #7fd88a;
+    -fx-font-weight: bold;
+}
+.formule-nom { -fx-text-fill: -hf-or; -fx-font-weight: bold; }
+
+.bandeau {
+    -fx-background-color: linear-gradient(to right, #4a3b1d, #2a2418);
+    -fx-background-radius: 8;
+    -fx-border-color: -hf-or;
+    -fx-border-radius: 8;
+    -fx-padding: 12 16 12 16;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -hf-or-clair;
+}
+
+/* ----- Combat ----------------------------------------------------------- */
+.vs { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -hf-or; }
+.journal-combat {
+    -fx-background-color: -hf-carte;
+    -fx-background-radius: 10;
+    -fx-border-color: -hf-bordure;
+    -fx-border-radius: 10;
+    -fx-padding: 6;
+}
+.journal-combat .list-cell { -fx-padding: 4 8 4 8; -fx-font-family: "Consolas", "Menlo", monospace; -fx-font-size: 12px; }
+.ligne-info { -fx-text-fill: -hf-discret; }
+.ligne-fin { -fx-text-fill: -hf-or-clair; -fx-font-weight: bold; }
+
+/* ----- Journal des événements ---------------------------------------- */
+.evt-personnage-cree     { -fx-background-color: #1e4424; -fx-text-fill: #b4e8bb; }
+.evt-personnage-supprime { -fx-background-color: #4a2427; -fx-text-fill: #f2b8b5; }
+.evt-personnage-duplique { -fx-background-color: #23384f; -fx-text-fill: #b9d6f5; }
+.evt-montee-niveau       { -fx-background-color: #4a3b1d; -fx-text-fill: #f3c56a; }
+.evt-nouvelle-competence { -fx-background-color: #3d2160; -fx-text-fill: #dcc0ff; }
+.evt-victoire            { -fx-background-color: #2f5a1e; -fx-text-fill: #d0f5b5; }
+.evt-defaite             { -fx-background-color: #5a221f; -fx-text-fill: #ffb3ab; }
+.evt-match-nul           { -fx-background-color: #3a3645; -fx-text-fill: #d6d0e0; }
+
+/* ----- États vides, erreurs, barre d'état -------------------------- */
+.vide { -fx-padding: 60; }
+.vide-titre { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -hf-discret; }
+.erreur {
+    -fx-text-fill: #f2b8b5;
+    -fx-background-color: #3a1f22;
+    -fx-background-radius: 6;
+    -fx-padding: 8 10 8 10;
+}
+.barre-etat {
+    -fx-padding: 6 16 6 16;
+    -fx-background-color: #121117;
+    -fx-border-color: -hf-bordure transparent transparent transparent;
+}
+.etat-texte { -fx-text-fill: -hf-discret; -fx-font-size: 12px; }
+
+/* ----- Champs de saisie ------------------------------------------------ */
+.text-field, .combo-box, .spinner {
+    -fx-background-radius: 6;
+}
+.text-field {
+    -fx-background-color: -hf-bordure, #1d1b24;
+    -fx-background-insets: 0, 1;
+    -fx-text-fill: -hf-texte;
+    -fx-prompt-text-fill: #6c6578;
+    -fx-padding: 7 10 7 10;
+}
+.text-field:focused { -fx-background-color: -hf-or, #1d1b24; }
+
+.dialog-pane { -fx-background-color: -hf-panneau; }
+.dialog-pane > .header-panel { -fx-background-color: #262330; }
+.dialog-pane > .header-panel .label { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -hf-or; }
+
+/* ----- État de la connexion au serveur ------------------------------ */
+.pastille {
+    -fx-min-width: 9;
+    -fx-min-height: 9;
+    -fx-max-width: 9;
+    -fx-max-height: 9;
+    -fx-background-radius: 5;
+}
+.connecte .pastille { -fx-background-color: #5cb85c; }
+.deconnecte .pastille { -fx-background-color: #d9534f; }

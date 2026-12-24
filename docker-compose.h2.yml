@@ -1,0 +1,15 @@
+# ===== Variante légère : serveur seul, base H2 dans un volume =====
+#   docker compose -f docker-compose.h2.yml up -d --build
+services:
+  backend:
+    build: .
+    image: heroforge-backend:1.0.0
+    container_name: heroforge-backend
+    ports:
+      - "8080:8080"
+    volumes:
+      - heroforge-h2:/app/data
+    restart: unless-stopped
+
+volumes:
+  heroforge-h2:

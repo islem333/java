@@ -1,0 +1,47 @@
+# ===== HeroForge : serveur + base MySQL =====
+#   docker compose up -d --build     démarre tout (1re fois : quelques minutes)
+#   docker compose logs -f backend   affiche les journaux du serveur
+#   docker compose down              arrête (les données sont conservées)
+#   docker compose down -v           arrête ET efface la base
+#
+# Ensuite, lancez le client JavaFX sur votre machine :
+#   mvn -pl heroforge-client javafx:run      (il se connecte à http://localhost:8080/api)
+
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: heroforge-mysql
+    environment:
+      MYSQL_DATABASE: heroforge
+      MYSQL_USER: heroforge
+      MYSQL_PASSWORD: heroforge
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"          # pour s'y connecter depuis MySQL Workbench, DBeaver...
+    volumes:
+      - heroforge-mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: .
+    image: heroforge-backend:1.0.0
+    container_name: heroforge-backend
+    depends_on:
+      mysql:
+        condition: service_healthy   # attend que MySQL soit prêt
+    environment:
+      SPRING_PROFILES_ACTIVE: mysql
+      # "mysql" = nom du service ci-dessus (réseau Docker interne)
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/heroforge?serverTimezone=UTC&useUnicode=true&characterEncoding=utf8
+      SPRING_DATASOURCE_USERNAME: heroforge
+      SPRING_DATASOURCE_PASSWORD: heroforge
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+volumes:
+  heroforge-mysql:
